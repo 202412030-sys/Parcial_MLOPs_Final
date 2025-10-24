@@ -1,12 +1,12 @@
 import pandas as pd
-from evidently import Report
-from evidently.metrics import DataDriftTable
+from evidently.report import Report
+from evidently.tasks import DataDriftTask
 
 
 def monitor_drift():
     try:
         # ===============================
-        # 1️⃣ Cargar datasets
+        # 1️⃣ Cargar los datasets
         # ===============================
         reference = pd.read_csv("data/processed/train.csv")
         current = pd.read_csv("data/processed/test.csv")
@@ -14,15 +14,22 @@ def monitor_drift():
         print(f"📊 Filas de referencia: {reference.shape[0]}, actuales: {current.shape[0]}")
 
         # ===============================
-        # 2️⃣ Crear y ejecutar el reporte Evidently
+        # 2️⃣ Crear el reporte Evidently
         # ===============================
-        report = Report(metrics=[DataDriftTable()])
+        # DataDriftTask detecta el drift general entre train y test
+        task = DataDriftTask()
+        report = Report(tasks=[task])
+
+        # ===============================
+        # 3️⃣ Ejecutar el análisis
+        # ===============================
         report.run(reference_data=reference, current_data=current)
 
         # ===============================
-        # 3️⃣ Guardar el resultado como HTML
+        # 4️⃣ Guardar el reporte como HTML
         # ===============================
-        report.save("data_drift_report.html")
+        report.save_html("data_drift_report.html")
+
         print("✅ Reporte 'data_drift_report.html' generado correctamente.")
 
     except Exception as e:
