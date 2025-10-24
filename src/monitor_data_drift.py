@@ -1,6 +1,6 @@
 import pandas as pd
-from evidently.report import Report
-from evidently.metrics import DataDriftMetric
+from evidently import Report
+from evidently.metrics import DataDriftTable
 
 
 def monitor_drift():
@@ -11,19 +11,18 @@ def monitor_drift():
         reference = pd.read_csv("data/processed/train.csv")
         current = pd.read_csv("data/processed/test.csv")
 
-        print(f"📊 Filas en referencia: {reference.shape[0]}, actuales: {current.shape[0]}")
+        print(f"📊 Filas de referencia: {reference.shape[0]}, actuales: {current.shape[0]}")
 
         # ===============================
-        # 2️⃣ Crear reporte de Evidently
+        # 2️⃣ Crear y ejecutar el reporte Evidently
         # ===============================
-        report = Report(metrics=[DataDriftMetric()])
-
+        report = Report(metrics=[DataDriftTable()])
         report.run(reference_data=reference, current_data=current)
 
         # ===============================
-        # 3️⃣ Guardar resultado
+        # 3️⃣ Guardar el resultado como HTML
         # ===============================
-        report.save("data_drift_report.html")  # método correcto en 0.7.x
+        report.save("data_drift_report.html")
         print("✅ Reporte 'data_drift_report.html' generado correctamente.")
 
     except Exception as e:
