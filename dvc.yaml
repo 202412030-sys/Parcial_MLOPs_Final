@@ -1,0 +1,9 @@
+stages:
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+    - data/raw/dataset.csv
+    - src/preprocessing.py
+    outs:
+    - data/processed/test.csv
+    - data/processed/train.csv
