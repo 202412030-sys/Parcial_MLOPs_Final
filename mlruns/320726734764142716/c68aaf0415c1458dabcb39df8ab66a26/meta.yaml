@@ -1,0 +1,15 @@
+artifact_uri: file:///E:/MAESTRIA_CURSOS/CUARTO%20SEMESTRE/MACHINE%20LEARNING%20OPERATIONS%20%28MLOps%29/PROYECTO_PARCIAL/mlops_project/mlruns/320726734764142716/c68aaf0415c1458dabcb39df8ab66a26/artifacts
+end_time: 1761283616671
+entry_point_name: ''
+experiment_id: '320726734764142716'
+lifecycle_stage: active
+run_id: c68aaf0415c1458dabcb39df8ab66a26
+run_name: resilient-moth-400
+run_uuid: c68aaf0415c1458dabcb39df8ab66a26
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761283601688
+status: 3
+tags: []
+user_id: USUARIO

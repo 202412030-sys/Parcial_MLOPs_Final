@@ -10,3 +10,6 @@ def load_and_split_data(path: str):
         print(f"Data loaded from {path}. Train and test data saved to 'data/processed/'.")
     except Exception as e:
         print(f"Error loading data: {e}")
+
+# Llamada a la función para procesar los datos
+load_and_split_data('data/raw/dataset.csv')

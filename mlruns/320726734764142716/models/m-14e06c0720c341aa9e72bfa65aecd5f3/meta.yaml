@@ -1,0 +1,10 @@
+artifact_location: file:///E:/MAESTRIA_CURSOS/CUARTO%20SEMESTRE/MACHINE%20LEARNING%20OPERATIONS%20%28MLOps%29/PROYECTO_PARCIAL/mlops_project/mlruns/320726734764142716/models/m-14e06c0720c341aa9e72bfa65aecd5f3/artifacts
+creation_timestamp: 1761439382546
+experiment_id: '320726734764142716'
+last_updated_timestamp: 1761439388259
+model_id: m-14e06c0720c341aa9e72bfa65aecd5f3
+model_type: null
+name: model
+source_run_id: 6fe9e241febe4084b1e760c05584de91
+status: 2
+status_message: null
